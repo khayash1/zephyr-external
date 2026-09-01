@@ -691,10 +691,8 @@ static int uart_uniphier_irq_is_pending(const struct device *dev)
  * @brief Update cached contents of IIR
  *
  * @param dev UART device struct
- *
- * @return Always 1
  */
-static int uart_uniphier_irq_update(const struct device *dev)
+static void uart_uniphier_irq_update(const struct device *dev)
 {
 	struct uart_uniphier_dev_data *data = dev->data;
 	k_spinlock_key_t key;
@@ -702,8 +700,6 @@ static int uart_uniphier_irq_update(const struct device *dev)
 	key = k_spin_lock(&data->lock);
 	IIRC(dev) = sys_read32(IIR(dev));
 	k_spin_unlock(&data->lock, key);
-
-	return 1;
 }
 
 /**
