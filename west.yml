@@ -11,3 +11,10 @@ manifest:
       remote: zephyrproject-rtos
       revision: main
       west-commands: scripts/west-commands.yml
+      import:
+        name-allowlist:
+          - cmsis
+          - cmsis_6
+
+self:
+  path: zephyr-external
